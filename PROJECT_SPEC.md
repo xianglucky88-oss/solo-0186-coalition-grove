@@ -81,3 +81,20 @@ the ordinary estimator while computing the coalition statistics independently.
 | `coalitiongrove/sparse_game.py` | Exact replacement explanations without materializing the coalition table. |
 | `coalitiongrove/batch_reference.py` | Compute exact centralized conditional tables for keyed model batches. |
 | `coalitiongrove/batch_audit.py` | Compare the centralized batch reference against the operational conditional estimator. |
+
+## Fixed-dispatch cohort pooling
+
+A dispatch binds a batch key to distinct shard keys, the model's feature
+order and the query keys in delivery order. Each shard owns a disjoint
+weighted background. Worker reports carry the cohort's total weight and,
+for each query, its exact prediction, conditional values and support
+fractions within the cohort. Values on the wire are rational strings.
+Source rows and query feature vectors are absent from the report.
+
+The reducer accepts one report per shard in any arrival order. Reports use
+the dispatch's complete query order. Equal support fractions across cohorts
+permit pooling the conditional values in proportion to cohort weight. If
+any coalition's support fractions differ, pooling that dispatch fails.
+When all cohorts have zero support, preserve the unsupported partial
+coalition and the ordinary full-coalition prediction fallback. No batch is
+published on a duplicate, an incomplete dispatch or incompatible evidence.

@@ -47,3 +47,20 @@ python3 -m coalitiongrove.batch_audit
 ```
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.
+
+## Cohort workers and fixed-dispatch pooling
+
+Each worker runs conditional inference over its own reference cohort. Its
+report contains sample keys, exact predictions, conditional scores and local
+support fractions. The reducer consumes reports without reading reference
+rows. This workflow supports fixed dispatches with the same conditional
+exposure in every cohort. Unequal exposures are reported explicitly.
+
+```sh
+python3 -m coalitiongrove.shard_demo work east > /tmp/grove-east.jsonl
+python3 -m coalitiongrove.shard_demo work west > /tmp/grove-west.jsonl
+cat /tmp/grove-west.jsonl /tmp/grove-east.jsonl | python3 -m coalitiongrove.shard_demo pool
+```
+
+For application queries, use `shard_worker.score_shard` on workers and
+`shard_merge.pool` with a `shard_intake.Dispatch` on the reducer.
