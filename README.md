@@ -35,4 +35,15 @@ print(explain(model, (1,), reference))
 | `python3 -m coalitiongrove.demo budget` | 两份解释均可对账且过小预算抛出 WorkLimit |
 | `python3 -m coalitiongrove.demo sparse` | 稀疏游戏能还原每个替换联盟值、贡献和成对矩阵 |
 
+## Centralized conditional batch reference
+
+Use `conditional_batch_reference(model, samples, background)` with ordered
+`(sample_key, feature_vector)` pairs. The result publishes exact predictions,
+conditional values and raw support and score masses, keyed by sample. Run the
+reference comparison against the existing conditional workflow:
+
+```sh
+python3 -m coalitiongrove.batch_audit
+```
+
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.

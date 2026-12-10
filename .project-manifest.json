@@ -305,6 +305,24 @@
       "entries": [
         "normalize"
       ]
+    },
+    {
+      "id": "batch_reference",
+      "path": "coalitiongrove/batch_reference.py",
+      "responsibility": "Compute exact centralized conditional tables for keyed model batches.",
+      "entries": [
+        "conditional_batch_reference",
+        "BatchReference",
+        "SampleReference"
+      ]
+    },
+    {
+      "id": "batch_audit",
+      "path": "coalitiongrove/batch_audit.py",
+      "responsibility": "Compare the centralized batch reference against the operational conditional estimator.",
+      "entries": [
+        "compare"
+      ]
     }
   ],
   "workflows": [
@@ -445,6 +463,25 @@
         "sparse_game",
         "reference",
         "tree"
+      ]
+    },
+    {
+      "id": "batch-reference",
+      "name": "Compare exact conditional batch results",
+      "entry": "conditional_batch_reference",
+      "success": "Reference scores and normalized support agree for each keyed query.",
+      "failure": "Unsupported partial masks stay undefined, while an unsupported full mask has the query prediction.",
+      "verification": "python3 -m coalitiongrove.batch_audit",
+      "steps": [
+        "Evaluate the named queries and collect exact conditional statistics.",
+        "Reconcile each table against the operational estimator."
+      ],
+      "module_ids": [
+        "batch_reference",
+        "batch_audit",
+        "budget",
+        "game",
+        "conditional"
       ]
     }
   ],

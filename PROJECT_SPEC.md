@@ -22,6 +22,23 @@ All masks are evaluated for a schema of at most 14 features. The prediction budg
 
 `sparse_explain` provides an alternative exact path for empirical replacement semantics. Every leaf predicate describes features forced present or absent, including repeated tests of the same feature. Weighted reference rows with equivalent observed routing are grouped per tree. Möbius coefficients yield direct Shapley values and symmetric pair interactions using exact fractions. The expansion allowance charges entered path nodes and generated term updates. Dense paths can still have exponential expansion; conditional semantics use the existing dense workflow.
 
+## Centralized conditional batch reference
+
+`conditional_batch_reference` is an exact centralized oracle. Query keys must
+be distinct, nonempty strings. Output order follows query order, including
+queries that share a feature vector. Scores, raw matching weight, and raw
+sum of weight times prediction are indexed by the existing coalition masks.
+Dividing support mass by total background weight yields the operational
+support. Zero-weight rows supply no support. A fully revealed query still has
+its own prediction at zero support, while other unsupported masks report
+`None`. The whole batch shares one hard budget for predictions of distinct
+normalized vectors. An empty query batch reports the total background weight
+and uses no predictions.
+
+The reference scans the full background for each mask. It is intended for
+bounded comparisons and uses the same model scoring and input semantics as
+the ordinary estimator while computing the coalition statistics independently.
+
 ## Module map
 
 | Module | Responsibility |
@@ -62,3 +79,5 @@ All masks are evaluated for a schema of at most 14 features. The prediction budg
 | `coalitiongrove/route_signature.py` | Group reference rows by exactly the routing decisions a tree can observe. |
 | `coalitiongrove/path_dividends.py` | Translate compatible leaf predicates into sparse Möbius coefficients. |
 | `coalitiongrove/sparse_game.py` | Exact replacement explanations without materializing the coalition table. |
+| `coalitiongrove/batch_reference.py` | Compute exact centralized conditional tables for keyed model batches. |
+| `coalitiongrove/batch_audit.py` | Compare the centralized batch reference against the operational conditional estimator. |
