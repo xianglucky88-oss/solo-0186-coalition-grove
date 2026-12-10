@@ -161,6 +161,16 @@
       ]
     },
     {
+      "id": "path_dividends",
+      "path": "coalitiongrove/path_dividends.py",
+      "responsibility": "Translate compatible leaf predicates into sparse Möbius coefficients.",
+      "entries": [
+        "ExpansionBudget",
+        "predicates",
+        "add_term"
+      ]
+    },
+    {
       "id": "paths",
       "path": "coalitiongrove/paths.py",
       "responsibility": "Evaluate and validate tree paths without recursive traversal.",
@@ -194,6 +204,14 @@
       ]
     },
     {
+      "id": "route_signature",
+      "path": "coalitiongrove/route_signature.py",
+      "responsibility": "Group reference rows by exactly the routing decisions a tree can observe.",
+      "entries": [
+        "Routing"
+      ]
+    },
+    {
       "id": "schema",
       "path": "coalitiongrove/schema.py",
       "responsibility": "Bound exact coalition width and validate complete model input rows.",
@@ -207,6 +225,16 @@
       "responsibility": "Exact marginal-contribution average over feature insertion orders.",
       "entries": [
         "contributions"
+      ]
+    },
+    {
+      "id": "sparse_game",
+      "path": "coalitiongrove/sparse_game.py",
+      "responsibility": "Exact replacement explanations without materializing the coalition table.",
+      "entries": [
+        "SparseExplanation",
+        "allocate",
+        "sparse_explain"
       ]
     },
     {
@@ -399,6 +427,25 @@
         "interventional",
         "budget"
       ]
+    },
+    {
+      "id": "sparse",
+      "name": "用路径谓词求稀疏精确归因",
+      "entry": "sparse_explain",
+      "success": "稀疏游戏能还原每个替换联盟值、贡献和成对矩阵",
+      "failure": "重复分裂、缺失路由或背景权重聚合出错都会使精确归因失真",
+      "steps": [
+        "按每棵树的参考路由签名聚合经验质量",
+        "展开相容路径的 Möbius 系数并直接分配精确主效应和交互"
+      ],
+      "verification": "python3 -m coalitiongrove.demo sparse",
+      "module_ids": [
+        "route_signature",
+        "path_dividends",
+        "sparse_game",
+        "reference",
+        "tree"
+      ]
     }
   ],
   "complexity": {
@@ -406,7 +453,8 @@
       "Trees and rows",
       "Empirical games",
       "Allocation and comparison",
-      "Scope and limits"
+      "Scope and limits",
+      "用路径谓词求稀疏精确归因"
     ]
   }
 }

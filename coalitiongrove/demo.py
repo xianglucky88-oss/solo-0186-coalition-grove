@@ -1,7 +1,7 @@
 """Small offline explanations with exact rational reconciliation."""
 from fractions import Fraction
 import sys
-from . import Background, Ensemble, Leaf, ReferenceRow, Schema, Split, evaluate, explain
+from . import Background, Ensemble, Leaf, ReferenceRow, Schema, Split, evaluate, explain, sparse_explain
 from .baselines import semantics_gap
 from .budget import WorkLimit
 from .cohorts import split_background
@@ -67,6 +67,16 @@ def run(name):
             print('prediction limit enforced')
         else:
             raise AssertionError('budget was ignored')
+    elif name == 'sparse':
+        schema = Schema(('x', 'y'))
+        root = Split(0, 0, Split(1, 0, Leaf(3), Leaf(5)), Leaf(-1))
+        forest = Ensemble(schema, ((2, root),))
+        rows = Background(schema, (ReferenceRow('a', (0, 0), 3), ReferenceRow('b', (1, 1))))
+        sparse = sparse_explain(forest, (0, 1), rows)
+        dense = evaluate(forest, (0, 1), rows)
+        assert tuple(sparse.score(i) for i in range(4)) == dense.values
+        assert sparse.interactions == interactions(dense)
+        print(sparse.dividends)
     else:
         raise ValueError(name)
 

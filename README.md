@@ -33,5 +33,6 @@ print(explain(model, (1,), reference))
 | `python3 -m coalitiongrove.demo contrast` | 模型预测固定，基线差抵消净贡献差 |
 | `python3 -m coalitiongrove.demo counterfactual` | 找到达到指定预测方向的最少改动 |
 | `python3 -m coalitiongrove.demo budget` | 两份解释均可对账且过小预算抛出 WorkLimit |
+| `python3 -m coalitiongrove.demo sparse` | 稀疏游戏能还原每个替换联盟值、贡献和成对矩阵 |
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.

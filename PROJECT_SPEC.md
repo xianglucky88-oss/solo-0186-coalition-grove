@@ -18,6 +18,10 @@ Shapley averages feature marginals. The interaction matrix has the individual Sh
 
 All masks are evaluated for a schema of at most 14 features. The prediction budget counts distinct model calls within one game. Counterfactuals search combinations sourced from one donor at a time. Results depend on the supplied empirical background.
 
+## 用路径谓词求稀疏精确归因
+
+`sparse_explain` provides an alternative exact path for empirical replacement semantics. Every leaf predicate describes features forced present or absent, including repeated tests of the same feature. Weighted reference rows with equivalent observed routing are grouped per tree. Möbius coefficients yield direct Shapley values and symmetric pair interactions using exact fractions. The expansion allowance charges entered path nodes and generated term updates. Dense paths can still have exponential expansion; conditional semantics use the existing dense workflow.
+
 ## Module map
 
 | Module | Responsibility |
@@ -55,3 +59,6 @@ All masks are evaluated for a schema of at most 14 features. The prediction budg
 | `coalitiongrove/values.py` | Normalize finite rational feature and score values without implicit rounding. |
 | `coalitiongrove/verify.py` | Independently reconstruct all game values from the pure dividends. |
 | `coalitiongrove/weights.py` | Exact probability normalization for empirical reference masses. |
+| `coalitiongrove/route_signature.py` | Group reference rows by exactly the routing decisions a tree can observe. |
+| `coalitiongrove/path_dividends.py` | Translate compatible leaf predicates into sparse Möbius coefficients. |
+| `coalitiongrove/sparse_game.py` | Exact replacement explanations without materializing the coalition table. |

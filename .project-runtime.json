@@ -31,6 +31,10 @@
     {
       "workflow_id": "budget",
       "command": "python3 -m coalitiongrove.demo budget"
+    },
+    {
+      "workflow_id": "sparse",
+      "command": "python3 -m coalitiongrove.demo sparse"
     }
   ]
 }
