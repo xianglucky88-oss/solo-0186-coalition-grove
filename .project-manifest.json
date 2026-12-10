@@ -1,0 +1,412 @@
+{
+  "name": "solo-0186-coalition-grove",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "background",
+      "path": "coalitiongrove/background.py",
+      "responsibility": "Own weighted backgrounds, stable row identity and feature compatibility.",
+      "entries": [
+        "ReferenceRow",
+        "Background"
+      ]
+    },
+    {
+      "id": "baselines",
+      "path": "coalitiongrove/baselines.py",
+      "responsibility": "Generate explicit contrasts between replacement and conditional expectations.",
+      "entries": [
+        "semantics_gap"
+      ]
+    },
+    {
+      "id": "budget",
+      "path": "coalitiongrove/budget.py",
+      "responsibility": "A hard evaluation cap so incomplete tables never become explanations.",
+      "entries": [
+        "WorkLimit",
+        "Budget"
+      ]
+    },
+    {
+      "id": "coalitions",
+      "path": "coalitiongrove/coalitions.py",
+      "responsibility": "Bitmask traversal for exact feature coalition games.",
+      "entries": [
+        "masks",
+        "members",
+        "subsets"
+      ]
+    },
+    {
+      "id": "cohorts",
+      "path": "coalitiongrove/cohorts.py",
+      "responsibility": "Construct valid cohort-specific reference distributions by row provenance.",
+      "entries": [
+        "split_background"
+      ]
+    },
+    {
+      "id": "conditional",
+      "path": "coalitiongrove/conditional.py",
+      "responsibility": "Exact empirical conditioning with superset-summed support and score mass.",
+      "entries": [
+        "values"
+      ]
+    },
+    {
+      "id": "contrast",
+      "path": "coalitiongrove/contrast.py",
+      "responsibility": "Explain the change between two compatible games, including their baselines.",
+      "entries": [
+        "contrast"
+      ]
+    },
+    {
+      "id": "counterfactual",
+      "path": "coalitiongrove/counterfactual.py",
+      "responsibility": "Find the smallest reference-supported replacement achieving a target score.",
+      "entries": [
+        "Change",
+        "best_change"
+      ]
+    },
+    {
+      "id": "coverage",
+      "path": "coalitiongrove/coverage.py",
+      "responsibility": "Find inclusion-minimal reveal patterns whose empirical support is absent.",
+      "entries": [
+        "unsupported"
+      ]
+    },
+    {
+      "id": "dividends",
+      "path": "coalitiongrove/dividends.py",
+      "responsibility": "Unique pure coalition increments via Möbius inversion.",
+      "entries": [
+        "dividends"
+      ]
+    },
+    {
+      "id": "ensemble",
+      "path": "coalitiongrove/ensemble.py",
+      "responsibility": "Sum weighted leaf scores in one documented additive output scale.",
+      "entries": [
+        "Ensemble"
+      ]
+    },
+    {
+      "id": "explain",
+      "path": "coalitiongrove/explain.py",
+      "responsibility": "Compose game evaluation with an exact per-instance explanation.",
+      "entries": [
+        "explain"
+      ]
+    },
+    {
+      "id": "flatten",
+      "path": "coalitiongrove/flatten.py",
+      "responsibility": "Recover per-tree weighted outputs and routes for a given instance.",
+      "entries": [
+        "per_tree"
+      ]
+    },
+    {
+      "id": "game",
+      "path": "coalitiongrove/game.py",
+      "responsibility": "Evaluate exact feature games with explicit empirical conditioning semantics.",
+      "entries": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "groups",
+      "path": "coalitiongrove/groups.py",
+      "responsibility": "Construct the quotient game of a named feature partition.",
+      "entries": [
+        "partition",
+        "grouped"
+      ]
+    },
+    {
+      "id": "interactions",
+      "path": "coalitiongrove/interactions.py",
+      "responsibility": "Symmetric pair interactions with diagonals carrying remaining main effects.",
+      "entries": [
+        "interactions"
+      ]
+    },
+    {
+      "id": "interventional",
+      "path": "coalitiongrove/interventional.py",
+      "responsibility": "Replacement semantics preserve the joint distribution of hidden features.",
+      "entries": [
+        "values"
+      ]
+    },
+    {
+      "id": "matcher",
+      "path": "coalitiongrove/matcher.py",
+      "responsibility": "Compute the revealed-feature agreement mask for one reference row.",
+      "entries": [
+        "matching_mask"
+      ]
+    },
+    {
+      "id": "owen",
+      "path": "coalitiongrove/owen.py",
+      "responsibility": "Allocate quotient contributions inside partitions without changing group totals.",
+      "entries": [
+        "within_groups"
+      ]
+    },
+    {
+      "id": "paths",
+      "path": "coalitiongrove/paths.py",
+      "responsibility": "Evaluate and validate tree paths without recursive traversal.",
+      "entries": [
+        "trace",
+        "feature_indices"
+      ]
+    },
+    {
+      "id": "reference",
+      "path": "coalitiongrove/reference.py",
+      "responsibility": "A normalized background view with no zero-weight pseudo-support.",
+      "entries": [
+        "support"
+      ]
+    },
+    {
+      "id": "replicate",
+      "path": "coalitiongrove/replicate.py",
+      "responsibility": "Score multiple instances under one fixed reference distribution.",
+      "entries": [
+        "batch"
+      ]
+    },
+    {
+      "id": "reweight",
+      "path": "coalitiongrove/reweight.py",
+      "responsibility": "Adjust reference mass by explicit row identity while preserving support rules.",
+      "entries": [
+        "reweight"
+      ]
+    },
+    {
+      "id": "schema",
+      "path": "coalitiongrove/schema.py",
+      "responsibility": "Bound exact coalition width and validate complete model input rows.",
+      "entries": [
+        "Schema"
+      ]
+    },
+    {
+      "id": "shapley",
+      "path": "coalitiongrove/shapley.py",
+      "responsibility": "Exact marginal-contribution average over feature insertion orders.",
+      "entries": [
+        "contributions"
+      ]
+    },
+    {
+      "id": "stability",
+      "path": "coalitiongrove/stability.py",
+      "responsibility": "Track per-feature signed ranges and rank agreement across explanations.",
+      "entries": [
+        "stability"
+      ]
+    },
+    {
+      "id": "summary",
+      "path": "coalitiongrove/summary.py",
+      "responsibility": "Represent one explanation relative to its precisely defined empty coalition.",
+      "entries": [
+        "Explanation",
+        "summarize"
+      ]
+    },
+    {
+      "id": "table",
+      "path": "coalitiongrove/table.py",
+      "responsibility": "Structured game results and a strict completeness boundary.",
+      "entries": [
+        "UnsupportedCoalition",
+        "Game"
+      ]
+    },
+    {
+      "id": "transforms",
+      "path": "coalitiongrove/transforms.py",
+      "responsibility": "Superset sums and subset Möbius inversion on a dense Boolean cube.",
+      "entries": [
+        "superset_sum",
+        "mobius"
+      ]
+    },
+    {
+      "id": "tree",
+      "path": "coalitiongrove/tree.py",
+      "responsibility": "Immutable threshold trees with explicit missing-value routing.",
+      "entries": [
+        "Leaf",
+        "Split"
+      ]
+    },
+    {
+      "id": "values",
+      "path": "coalitiongrove/values.py",
+      "responsibility": "Normalize finite rational feature and score values without implicit rounding.",
+      "entries": [
+        "number",
+        "row"
+      ]
+    },
+    {
+      "id": "verify",
+      "path": "coalitiongrove/verify.py",
+      "responsibility": "Independently reconstruct all game values from the pure dividends.",
+      "entries": [
+        "verify"
+      ]
+    },
+    {
+      "id": "weights",
+      "path": "coalitiongrove/weights.py",
+      "responsibility": "Exact probability normalization for empirical reference masses.",
+      "entries": [
+        "normalize"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "interaction",
+      "name": "构建含缺失值分支的树",
+      "entry": "interactions",
+      "success": "交互矩阵行和等于 Shapley 贡献，最终加回预测",
+      "failure": "独立输出缩放和基线偏移纳入统一尺度",
+      "verification": "python3 -m coalitiongrove.demo interaction",
+      "steps": [
+        "构建含缺失值分支的树",
+        "评估背景替换联盟并展开成对交互"
+      ],
+      "module_ids": [
+        "game",
+        "ensemble",
+        "paths",
+        "flatten",
+        "summary",
+        "shapley",
+        "interactions",
+        "dividends",
+        "verify"
+      ]
+    },
+    {
+      "id": "groups",
+      "name": "将特征划入两组",
+      "entry": "within_groups",
+      "success": "组内成员贡献之和等于相应组值",
+      "failure": "分组须完整、互斥并有定义的组名",
+      "verification": "python3 -m coalitiongrove.demo groups",
+      "steps": [
+        "将特征划入两组",
+        "先算组间商联盟，再算组内揭示"
+      ],
+      "module_ids": [
+        "groups",
+        "owen",
+        "shapley",
+        "coalitions",
+        "table"
+      ]
+    },
+    {
+      "id": "conditional",
+      "name": "比较背景替换和经验条件",
+      "entry": "evaluate",
+      "success": "基线对照可回加且空覆盖名单明确",
+      "failure": "未知特征与观测到 None 分开处理",
+      "verification": "python3 -m coalitiongrove.demo conditional",
+      "steps": [
+        "比较背景替换和经验条件",
+        "查询没有支持的联盟"
+      ],
+      "module_ids": [
+        "conditional",
+        "matcher",
+        "transforms",
+        "reference",
+        "coverage",
+        "baselines",
+        "tree"
+      ]
+    },
+    {
+      "id": "contrast",
+      "name": "调整参考行权重",
+      "entry": "contrast",
+      "success": "模型预测固定，基线差抵消净贡献差",
+      "failure": "背景空集不允许建立经验分布",
+      "verification": "python3 -m coalitiongrove.demo contrast",
+      "steps": [
+        "调整参考行权重",
+        "为固定实例核对贡献和基线的变化"
+      ],
+      "module_ids": [
+        "background",
+        "cohorts",
+        "reweight",
+        "contrast",
+        "stability",
+        "summary"
+      ]
+    },
+    {
+      "id": "counterfactual",
+      "name": "在候选取值空间按改动数搜索",
+      "entry": "best_change",
+      "success": "找到达到指定预测方向的最少改动",
+      "failure": "替换值必须来自同一个参考行",
+      "verification": "python3 -m coalitiongrove.demo counterfactual",
+      "steps": [
+        "在候选取值空间按改动数搜索",
+        "复算成功候选预测"
+      ],
+      "module_ids": [
+        "counterfactual",
+        "schema",
+        "paths",
+        "ensemble"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "跑成组解释",
+      "entry": "batch",
+      "success": "两份解释均可对账且过小预算抛出 WorkLimit",
+      "failure": "耗尽时不发布半个联盟表",
+      "verification": "python3 -m coalitiongrove.demo budget",
+      "steps": [
+        "跑成组解释",
+        "设置过小的预测预算复跑"
+      ],
+      "module_ids": [
+        "replicate",
+        "explain",
+        "game",
+        "interventional",
+        "budget"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "Trees and rows",
+      "Empirical games",
+      "Allocation and comparison",
+      "Scope and limits"
+    ]
+  }
+}

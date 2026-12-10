@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q coalitiongrove",
+  "workflow_checks": [
+    {
+      "workflow_id": "interaction",
+      "command": "python3 -m coalitiongrove.demo interaction"
+    },
+    {
+      "workflow_id": "groups",
+      "command": "python3 -m coalitiongrove.demo groups"
+    },
+    {
+      "workflow_id": "conditional",
+      "command": "python3 -m coalitiongrove.demo conditional"
+    },
+    {
+      "workflow_id": "contrast",
+      "command": "python3 -m coalitiongrove.demo contrast"
+    },
+    {
+      "workflow_id": "counterfactual",
+      "command": "python3 -m coalitiongrove.demo counterfactual"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "python3 -m coalitiongrove.demo budget"
+    }
+  ]
+}
