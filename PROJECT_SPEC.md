@@ -98,3 +98,33 @@ any coalition's support fractions differ, pooling that dispatch fails.
 When all cohorts have zero support, preserve the unsupported partial
 coalition and the ordinary full-coalition prediction fallback. No batch is
 published on a duplicate, an incomplete dispatch or incompatible evidence.
+
+## Permit-scheduled cohort dispatch
+
+A scheduled dispatch binds the batch key to the published real-query order,
+per-station valid epochs and permit quotas, the public group keys and the
+one responsible station of each group. Queries sharing one normalized
+complete vector share a public group key that carries no vector; same-group
+queries share one candidate station list from the deployer. Reference rows
+and query vectors never leave the stations.
+
+Before dispatch, each station delivers its required reference permit count
+and, for each candidate group, whether the group vector reuses a required
+permit. One permit of the station's current epoch is occupied per distinct
+vector actually scored; the same station, epoch and vector reuse one
+permit, and nothing carries across stations or epochs. The planner keeps
+every station within its quota, minimizes the total permits actually
+occupied, breaks ties toward the lexicographically earliest dispatch in
+published group and station order, and refuses explicitly before any
+prediction is delivered when no dispatch fits the quotas.
+
+Stations report raw support and score masses for the real queries only;
+filler slots never enter scoring or permits, even when they carry legal
+rows. The reducer sums masses across cohorts, so unequal conditional
+exposure no longer blocks delivery, and the pooled conditional values,
+effective background weight fractions and unsupported states equal the
+centralized run over the current effective background exactly. Reports
+from a re-issued epoch are void, identical duplicates have no new effect,
+and conflicting receipts, missing reports, over-quota permits and
+misattributed permits are reported separately. Reports with misattributed
+permits never enter the delivered results.
