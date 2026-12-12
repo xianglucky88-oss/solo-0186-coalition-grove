@@ -81,6 +81,46 @@ the ordinary estimator while computing the coalition statistics independently.
 | `coalitiongrove/sparse_game.py` | Exact replacement explanations without materializing the coalition table. |
 | `coalitiongrove/batch_reference.py` | Compute exact centralized conditional tables for keyed model batches. |
 | `coalitiongrove/batch_audit.py` | Compare the centralized batch reference against the operational conditional estimator. |
+| `coalitiongrove/domain.py` | Enumerate the declared legal request domain with explicit missing values and purchasable groups. |
+| `coalitiongrove/strategy.py` | Certify one group-purchase policy over the whole domain and optimise its reference cost. |
+| `coalitiongrove/purchase.py` | Drive the online request lifecycle and audit the service's actual charge record. |
+
+## Whole-domain group-purchase policy
+
+A deployment supplies a finite declared domain of legal complete rows, its
+explicit missing values (`None`), any cross-group exclusions, and a positive
+weight reference batch over part of that domain. A request declares its
+missing pattern and leaves every other feature unknown. Purchasing a group
+reveals every feature in it at once and is charged on first acquisition; a
+later group that repeats an already known feature keeps that value valid but
+is still charged whole.
+
+`strategy.plan` computes one frozen policy. At a state `(purchased groups,
+compatible legal rows)` it may stop only when every compatible row has the
+same class under the original model threshold, so it never classifies while
+two classes are still possible. Otherwise it buys the group minimising exact
+expected fee under the reference mass, subject to a per-request fee quota and
+optional purchase-count cap. The search covers every declared missing stratum,
+including combinations absent from the reference. The policy is certified
+offline against every legal row: each row's label must equal the original
+model's label. If any stratum cannot be pinned within the allowances,
+`plan` returns `deployable=False`; it never publishes a partial policy.
+
+Because each stratum's optimal cost depends only on its sums of reference
+mass, reference rows may stay on their stations. `strategy.repartition_check`
+reassembles shard-local rows and proves that the optimal fee, deployability
+and every per-request decision are unchanged; it also rejects a shard union
+that is not the original batch.
+
+`purchase.Batch` is the only online state. It accepts a request's declared
+missing pattern, exposes the next certified action, issues an application
+identity per group, and accepts a completion receipt only for an application
+the request actually opened. A resend adds no known field and no fee. A report
+that contradicts a known value or the domain freezes that request; an
+unsolicited report never advances it. `purchase.audit` matches the service's
+charge record by request and application identity: duplicate charges and
+proven short or missing charges are confirmed, while missing evidence in a
+non-final record stays in the incomplete audit.
 
 ## Fixed-dispatch cohort pooling
 

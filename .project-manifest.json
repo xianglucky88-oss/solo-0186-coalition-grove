@@ -323,6 +323,44 @@
       "entries": [
         "compare"
       ]
+    },
+    {
+      "id": "domain",
+      "path": "coalitiongrove/domain.py",
+      "responsibility": "Enumerate the declared legal request domain with explicit missing values and purchasable groups.",
+      "entries": [
+        "UNKNOWN",
+        "FeatureGroup",
+        "DeclaredDomain"
+      ]
+    },
+    {
+      "id": "strategy",
+      "path": "coalitiongrove/strategy.py",
+      "responsibility": "Certify one group-purchase policy over the whole domain and optimise its reference cost.",
+      "entries": [
+        "NotDeployable",
+        "classify",
+        "plan",
+        "optimal_cost",
+        "repartition_check",
+        "PurchasePlan",
+        "Policy"
+      ]
+    },
+    {
+      "id": "purchase",
+      "path": "coalitiongrove/purchase.py",
+      "responsibility": "Drive the online request lifecycle and audit the service's actual charge record.",
+      "entries": [
+        "FrozenRequest",
+        "Application",
+        "Receipt",
+        "Charge",
+        "Batch",
+        "audit",
+        "settle"
+      ]
     }
   ],
   "workflows": [
