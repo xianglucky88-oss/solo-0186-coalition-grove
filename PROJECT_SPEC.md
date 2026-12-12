@@ -39,6 +39,27 @@ The reference scans the full background for each mask. It is intended for
 bounded comparisons and uses the same model scoring and input semantics as
 the ordinary estimator while computing the coalition statistics independently.
 
+## 旧树集成的叶分数归档恢复
+
+迁移只丢失部分叶分数，工作端仍持有完整分叉和留存叶分数。`PartialEnsemble`
+按 `(树序号, 从左到右叶序号)` 声明缺失叶，把每个完整输入行表示为全局叶分数
+向量上的一行系数；留存叶以单位方程固定已知坐标。归档记录带非空字符串键、
+整数版本、完整输入行和精确有理总分，或同键的撤回标记。
+
+`resolve_archive` 只接受每键最高版本：最高版本的相同重报不改变证据，最高
+版本出现不同内容即抛出 `EditionConflict` 并将整版待修，更早版本不能覆盖
+撤回或修复冲突。撤回的最高版本直接移除该键约束，可使样本退回待定。自洽
+归档下，`infer` 仅在样本行向量落在证据行空间（投影到未知叶子空间）时交付
+`confirmed` 的精确分数；只走留存叶的行始终是 `direct`；约束自相矛盾时整版
+`repair_required`，任何推断分都不得确认，命中缺失叶的请求保持 `pending`。
+
+`plan_batches` 在有限且有顺序的补测批清单上选最少的批，使固定验证集中每条
+完整行或声明缺失行的分数都可唯一确定；补测尚未产生总分，因此可行性只依赖
+系数行空间而与右侧无关。同批重复行只贡献一次方向，批间重复行仍按批号计费。
+并列时取批号序列字典序最早者；全部批都不足时返回 `feasible=False` 并列出仍
+待定的样本身份。`merge_archives` 与 `partitioned_edition` 对归档、工作端和
+推理请求的任意重划分给出与集中完整分叉和同一份归档逐行一致的结果。
+
 ## Module map
 
 | Module | Responsibility |
@@ -74,6 +95,9 @@ the ordinary estimator while computing the coalition statistics independently.
 | `coalitiongrove/transforms.py` | Superset sums and subset Möbius inversion on a dense Boolean cube. |
 | `coalitiongrove/tree.py` | Immutable threshold trees with explicit missing-value routing. |
 | `coalitiongrove/values.py` | Normalize finite rational feature and score values without implicit rounding. |
+| `coalitiongrove/rational_system.py` | Canonical exact rational RREF and an RHS-free row-space basis for determinacy. |
+| `coalitiongrove/leaf_recovery.py` | Archive version arbitration, exact leaf-score inference and minimum retest planning. |
+| `coalitiongrove/leaf_recovery_demo.py` | Offline self-checking demonstration of recovery, withdrawal and batch planning. |
 | `coalitiongrove/verify.py` | Independently reconstruct all game values from the pure dividends. |
 | `coalitiongrove/weights.py` | Exact probability normalization for empirical reference masses. |
 | `coalitiongrove/route_signature.py` | Group reference rows by exactly the routing decisions a tree can observe. |

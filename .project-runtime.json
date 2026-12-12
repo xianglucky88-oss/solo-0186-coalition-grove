@@ -39,6 +39,10 @@
     {
       "workflow_id": "batch-reference",
       "command": "python3 -m coalitiongrove.batch_audit"
+    },
+    {
+      "workflow_id": "leaf-recovery",
+      "command": "python3 -m coalitiongrove.leaf_recovery_demo"
     }
   ]
 }

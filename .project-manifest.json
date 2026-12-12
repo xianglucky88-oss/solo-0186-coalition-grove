@@ -323,6 +323,47 @@
       "entries": [
         "compare"
       ]
+    },
+    {
+      "id": "rational_system",
+      "path": "coalitiongrove/rational_system.py",
+      "responsibility": "Canonical exact rational RREF and an RHS-free row-space basis for score determinacy.",
+      "entries": [
+        "RationalSystem",
+        "coefficient_basis"
+      ]
+    },
+    {
+      "id": "leaf_recovery",
+      "path": "coalitiongrove/leaf_recovery.py",
+      "responsibility": "Archive version arbitration, exact leaf-score inference and minimum retest batch planning.",
+      "entries": [
+        "PartialEnsemble",
+        "ArchiveRecord",
+        "ArchiveResolution",
+        "EditionConflict",
+        "EditionState",
+        "Inference",
+        "TestBatch",
+        "ValidationRow",
+        "TargetReport",
+        "BatchPlan",
+        "resolve_archive",
+        "merge_archives",
+        "build_edition",
+        "partitioned_edition",
+        "infer",
+        "infer_batch",
+        "plan_batches"
+      ]
+    },
+    {
+      "id": "leaf_recovery_demo",
+      "path": "coalitiongrove/leaf_recovery_demo.py",
+      "responsibility": "Offline self-checking demonstration of recovery, withdrawal and batch planning.",
+      "entries": [
+        "demonstrate"
+      ]
     }
   ],
   "workflows": [
@@ -482,6 +523,25 @@
         "budget",
         "game",
         "conditional"
+      ]
+    },
+    {
+      "id": "leaf-recovery",
+      "name": "用归档总分恢复迁移缺失叶并规划补测批",
+      "entry": "demonstrate",
+      "success": "确认分数精确可对账，撤回可退回待定，最少补测批按批号字典序裁决",
+      "failure": "归档冲突或约束矛盾时整版待修，不把任何推断分数标作已确认",
+      "verification": "python3 -m coalitiongrove.leaf_recovery_demo",
+      "steps": [
+        "按最高整数版本裁决归档并识别冲突与撤回",
+        "在未知叶坐标行空间上判定可确认分数并选择最少补测批"
+      ],
+      "module_ids": [
+        "leaf_recovery",
+        "rational_system",
+        "tree",
+        "paths",
+        "values"
       ]
     }
   ],
