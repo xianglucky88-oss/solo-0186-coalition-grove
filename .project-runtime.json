@@ -39,6 +39,18 @@
     {
       "workflow_id": "batch-reference",
       "command": "python3 -m coalitiongrove.batch_audit"
+    },
+    {
+      "workflow_id": "compress-fit",
+      "command": "python3 -m coalitiongrove.compress_demo fit"
+    },
+    {
+      "workflow_id": "compress-refuse",
+      "command": "python3 -m coalitiongrove.compress_demo refuse"
+    },
+    {
+      "workflow_id": "compress-review",
+      "command": "python3 -m coalitiongrove.compress_demo review"
     }
   ]
 }

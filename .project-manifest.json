@@ -323,6 +323,71 @@
       "entries": [
         "compare"
       ]
+    },
+    {
+      "id": "device",
+      "path": "coalitiongrove/device.py",
+      "responsibility": "Publish the fixed-point start, finite leaf grid and clipping range with canonical digests.",
+      "entries": [
+        "DeviceConvention",
+        "canonical_json",
+        "digest"
+      ]
+    },
+    {
+      "id": "prune",
+      "path": "coalitiongrove/prune.py",
+      "responsibility": "Enumerate ancestor-closed prunings preserving surviving thresholds, missing routing and tree order.",
+      "entries": [
+        "DeployedModel",
+        "DeviceTree",
+        "DeviceSplit",
+        "DeviceLeaf",
+        "enumerate_prunings",
+        "structure_options",
+        "materialize",
+        "device_route",
+        "signature_device_leaves"
+      ]
+    },
+    {
+      "id": "calibration",
+      "path": "coalitiongrove/calibration.py",
+      "responsibility": "Build one-round mergeable per-signature station masses without moving rows or memberships.",
+      "entries": [
+        "CalibrationRow",
+        "StationCalibration",
+        "build_station_calibration",
+        "merge_calibrations",
+        "merged_digest",
+        "routing_signature",
+        "original_score"
+      ]
+    },
+    {
+      "id": "compress",
+      "path": "coalitiongrove/compress.py",
+      "responsibility": "Exhaustively fit the exact WSE-minimizing compliant compressed model, or refuse deployment.",
+      "entries": [
+        "FitResult",
+        "Refusal",
+        "fit_compressed",
+        "device_score_trace"
+      ]
+    },
+    {
+      "id": "review",
+      "path": "coalitiongrove/review.py",
+      "responsibility": "Per-tree step audit, quarantine of bad reports and mergeable verified review summaries.",
+      "entries": [
+        "OperationalRow",
+        "ReviewFailure",
+        "ReviewSummary",
+        "Reconciliation",
+        "review_station",
+        "merge_reviews",
+        "reconcile"
+      ]
     }
   ],
   "workflows": [
@@ -482,6 +547,63 @@
         "budget",
         "game",
         "conditional"
+      ]
+    },
+    {
+      "id": "compress-fit",
+      "name": "拟合可部署的定点压缩模型",
+      "entry": "fit_compressed",
+      "success": "所有正权人群均值精确恢复，加权平方分差在全部合规模型中最小，且分批得分一致",
+      "failure": "叶预算或网格无法满足人群约束时返回 Refusal，拒绝部署",
+      "verification": "python3 -m coalitiongrove.compress_demo fit",
+      "steps": [
+        "各站按原始路由签名汇总可加质量并单轮合并",
+        "穷举剪枝与网格取值，在人群约束下精确最小化加权平方分差"
+      ],
+      "module_ids": [
+        "device",
+        "prune",
+        "calibration",
+        "compress",
+        "tree",
+        "ensemble"
+      ]
+    },
+    {
+      "id": "compress-refuse",
+      "name": "无合规模型时拒绝部署",
+      "entry": "fit_compressed",
+      "success": "返回带原因的 Refusal 而不是发布不满足人群均值的模型",
+      "failure": "零正权样本或叶预算不足以每树一叶也明确拒绝",
+      "verification": "python3 -m coalitiongrove.compress_demo refuse",
+      "steps": [
+        "收紧设备刻度和叶预算",
+        "确认穷举后无合规候选并拒绝"
+      ],
+      "module_ids": [
+        "device",
+        "prune",
+        "calibration",
+        "compress"
+      ]
+    },
+    {
+      "id": "compress-review",
+      "name": "部署后逐树复盘审计",
+      "entry": "review_station",
+      "success": "核对通过的样本才进入可合并汇总，人群均值和全批加权平方分差可复核",
+      "failure": "树次序、覆盖或中间分数有误即按样本指出首个差异位次，缺项重复身份隔离",
+      "verification": "python3 -m coalitiongrove.compress_demo review",
+      "steps": [
+        "独立重算每棵树后的设备分数与覆盖叶",
+        "隔离问题报告并合并仅含已核对样本的汇总"
+      ],
+      "module_ids": [
+        "review",
+        "compress",
+        "prune",
+        "calibration",
+        "device"
       ]
     }
   ],

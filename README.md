@@ -64,3 +64,36 @@ cat /tmp/grove-west.jsonl /tmp/grove-east.jsonl | python3 -m coalitiongrove.shar
 
 For application queries, use `shard_worker.score_shard` on workers and
 `shard_merge.pool` with a `shard_intake.Dispatch` on the reducer.
+
+## Compressed fixed-point deployment
+
+A threshold-tree ensemble can be cut down to a device that only accepts a small
+number of leaves, a finite leaf-value grid, a public starting accumulator and
+inclusive clipping after every tree. `device.DeviceConvention` publishes that
+arithmetic envelope; `prune` enumerates every ancestor-closed pruning while
+keeping each surviving split's feature, threshold and missing-value direction
+verbatim, and `compress.fit_compressed` exhaustively searches prunings and grid
+assignments with exact fractions. A candidate is deployable only when every
+positive-weight named population, including overlapping ones, keeps its original
+weighted mean; among compliant candidates the weighted squared difference is
+minimized exactly. If nothing complies, a `Refusal` is returned instead of a
+model.
+
+Calibration stays inside each station. A station emits only additive masses
+keyed by the original per-tree routing signature (`calibration`), never rows,
+features or membership tables; summaries merge in one round and are sufficient
+for the exact fit. The deployed model is deterministic, so splitting a real
+batch never changes a row's score.
+
+After deployment, `review` independently rechecks each operational report:
+tree order, reached leaf coverage and every intermediate accumulated score.
+The first differing tree position (or a missing item) is reported per sample;
+missing, duplicate or identity-mismatched reports are quarantined. Only
+verified rows enter mergeable review summaries that reconcile population means
+and the full-batch weighted squared difference.
+
+```sh
+python3 -m coalitiongrove.compress_demo fit
+python3 -m coalitiongrove.compress_demo refuse
+python3 -m coalitiongrove.compress_demo review
+```

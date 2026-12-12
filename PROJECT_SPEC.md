@@ -81,6 +81,50 @@ the ordinary estimator while computing the coalition statistics independently.
 | `coalitiongrove/sparse_game.py` | Exact replacement explanations without materializing the coalition table. |
 | `coalitiongrove/batch_reference.py` | Compute exact centralized conditional tables for keyed model batches. |
 | `coalitiongrove/batch_audit.py` | Compare the centralized batch reference against the operational conditional estimator. |
+| `coalitiongrove/device.py` | Publish the fixed-point start value, finite leaf grid and clipping range, with canonical digests. |
+| `coalitiongrove/prune.py` | Enumerate ancestor-closed prunings that preserve surviving thresholds, missing routing and tree order. |
+| `coalitiongrove/calibration.py` | Build one-round, mergeable per-signature station masses without moving rows or memberships. |
+| `coalitiongrove/compress.py` | Exhaustively fit the exact WSE-minimizing compliant compressed model, or refuse deployment. |
+| `coalitiongrove/review.py` | Per-tree step audit, quarantine of bad reports and mergeable verified review summaries. |
+
+## Fixed-point compressed deployment
+
+The device convention is public and exact: a rational starting accumulator, a
+finite strictly ordered grid of legal leaf contributions, and an inclusive
+clipping range applied after every tree. A pruned tree keeps an ancestor-closed
+set of original internal nodes. Each surviving split retains its original
+feature, threshold and missing-value branch; removed subtrees become device
+leaves, and no tree is removed or reordered. The total number of device leaves
+must fit the published budget, with at least one leaf per tree.
+
+Calibration stations never send rows, feature vectors or population
+membership tables. They send additive masses keyed by the original routing
+signature (the original leaf position reached in each tree) plus per-population
+and per-population-per-signature masses. These summaries merge in one round and
+are a sufficient statistic: every legal pruning coarsens the same signature, so
+the fitter can evaluate every candidate without raw data.
+
+A candidate is compliant only when, for each named population with positive
+total weight (overlapping populations checked separately), the clipping-aware
+device scores reproduce the original model's weighted mean exactly. Among all
+simultaneously compliant candidates the weighted squared difference on
+positive-weight samples is minimized with exact rational arithmetic over an
+exhaustive finite search. Canonical structure and grid-index keys make
+tie-breaking deterministic, so one deployed model gives the same per-row score
+under any batching. When no candidate complies, deployment is refused with
+explicit reasons.
+
+Post-deployment review reuses the calibration batch. Each verifier
+independently holds the deployed model, convention, local rows and the
+identity-bearing operational report with the device score after every
+accumulation. A correct final score is insufficient: tree order, reached leaf
+coverage and each intermediate score are checked, and the first differing tree
+position (or a missing item) is reported per sample. Missing, duplicate or
+identity-mismatched reports are quarantined and excluded from verified
+summaries. Mergeable review summaries carry only additive verified masses,
+letting the operator reconcile every listed population mean and the full-batch
+weighted squared difference. The ordinary precise scores and batch comparisons
+remain available.
 
 ## Fixed-dispatch cohort pooling
 
