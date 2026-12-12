@@ -81,6 +81,41 @@ the ordinary estimator while computing the coalition statistics independently.
 | `coalitiongrove/sparse_game.py` | Exact replacement explanations without materializing the coalition table. |
 | `coalitiongrove/batch_reference.py` | Compute exact centralized conditional tables for keyed model batches. |
 | `coalitiongrove/batch_audit.py` | Compare the centralized batch reference against the operational conditional estimator. |
+| `coalitiongrove/device.py` | Public fixed-point device contract and pure deterministic deployed scoring with per-tree clamping. |
+| `coalitiongrove/calibration.py` | Calibration batches and mergeable, source-free routing/cohort statistics. |
+| `coalitiongrove/compression.py` | Exact leaf-budget, grid and clamp constrained deployment with optimal weighted squared error. |
+| `coalitiongrove/device_report.py` | Per-sample reports of reached leaf positions and accumulator scores after every tree. |
+| `coalitiongrove/device_audit.py` | Independent post-deployment reconciliation, quarantine and mergeable verified summaries. |
+
+## Fixed-point device deployment
+
+The device owns one accumulator: it starts at a published value, adds a leaf
+value on a published rational grid after every retained tree, then clamps to
+the published per-tree range (falling back to the global range).  A deployment
+is a pruning of each original tree preserving tree order and every retained
+split threshold and missing-value branch, with leaf values replaced by grid
+coefficients.  The total number of deployed leaves must fit the public budget.
+
+For each positive-weight cohort, overlapping ones included, the deployed
+weighted mean must equal the original weighted mean exactly.  Subject to that,
+the solver minimizes the exact weighted squared difference of positive-weight
+sample scores over all compliant prunings and grid assignments, using exact
+fractions, reachable-interval pruning and branch-and-bound.  When no compliant
+model exists it raises `DeploymentRejected` and publishes nothing.
+
+Deployed scoring is a pure function of the model and row, so the same real
+request gets identical per-tree scores when processed alone, in one batch or
+in arbitrary batch splits.  Stations exchange only additive statistics
+(routing-signature and cohort weight plus score mass) with no sample keys,
+feature rows or membership lists; they merge by addition in any order.
+
+Post-deployment reports carry sample identity, the leaf position reached in
+each tree and the accumulator score after each add-and-clamp.  Reconciliation
+replays the deployed model over the local calibration intake and quarantines
+missing, duplicate, identity-mismatched or tree-by-tree inconsistent reports
+with the first offending tree position.  Only fully reconciled rows enter the
+mergeable summaries, from which cohort device means and the whole-batch
+weighted squared difference against the original model are recomputed.
 
 ## Fixed-dispatch cohort pooling
 

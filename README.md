@@ -64,3 +64,37 @@ cat /tmp/grove-west.jsonl /tmp/grove-east.jsonl | python3 -m coalitiongrove.shar
 
 For application queries, use `shard_worker.score_shard` on workers and
 `shard_merge.pool` with a `shard_intake.Dispatch` on the reducer.
+
+## Fixed-point device deployment and post-deployment reconciliation
+
+`compress_model` deploys the exact ensemble onto a device with a public total
+leaf budget, rational leaf grid, starting accumulator and per-tree clamp
+bands.  The retained model is a pruning of the original trees: tree order and
+every retained split threshold and missing-value branch are unchanged, while
+leaf values are grid coefficients and the accumulator is clamped after every
+tree.  For every positive-weight cohort (overlapping cohorts included) the
+deployed weighted mean must equal the original mean exactly; among all
+compliant models the weighted squared score difference is minimized exactly,
+and an infeasible contract raises `DeploymentRejected`.
+
+Stations build mergeable statistics with `build_stats`.  The wire record holds
+only additive weight and score-mass aggregates indexed by routing signatures
+and cohort labels—no source rows, feature vectors or member lists—and merges
+by plain addition in any order.  Deployed scoring is a pure per-row function,
+so a request scores identically alone, in one batch or in arbitrary batch
+splits.  After deployment, `build_reports` publishes each sample's reached leaf
+position and accumulator score after every tree, and `reconcile` replays the
+deployed model, quarantining missing, duplicate, identity-mismatched or
+tree-by-tree inconsistent reports before merging only verified evidence.
+
+```sh
+python3 -m coalitiongrove.device_demo
+python3 -I scripts/smoke_device.py
+python3 -I scripts/verify_exact.py
+python3 -I scripts/verify_nonzero_error.py
+python3 -I scripts/verify_clamps.py
+```
+
+`verify_exact.py` and `verify_nonzero_error.py` compare the exact solver
+against an independent brute-force enumeration, including cases where the best
+compliant model still has nonzero squared error.
